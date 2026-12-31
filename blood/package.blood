@@ -1,0 +1,5 @@
+Package {
+    name: "harness"
+    version: "0.1.0"
+    entry: "harness.main"
+}
