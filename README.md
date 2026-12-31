@@ -23,3 +23,11 @@ Qwen plans up to two searches. Invalid plans fall back to the question. A covera
 Search providers receive queries, potentially including your original question. GitHub receives repository names. Use public information only. The harness saves only synthetic demo reports beside the script. Interactive questions are not written to reports.
 
 Check claims at the printed URLs. The citation check covers source identifiers, not factual accuracy. Qwen may omit changes or mistake a short excerpt for a complete list. API rate limits or search failures can reduce coverage.
+
+## Blood source drafts (experimental)
+
+In the Python console, try `/blood Write a public function twice taking x: u64 and returning x + x as u64.`
+
+Only this mode fetches the [official Blood language reference](https://github.com/anomalyco/blood/blob/HEAD/skills/blood/references/language.md) over Windows HTTPS. The question stays local. The harness selects a syntax example and two sections by keyword overlap for Qwen. Bracketed references identify the supplied context. They do not establish correctness. If retrieval fails, generation stops.
+
+The harness displays text only. It does not compile or execute generated programs. Use `--blood-demo` for a fixed local demonstration with a synthetic report.
