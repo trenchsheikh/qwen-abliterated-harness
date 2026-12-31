@@ -6,3 +6,9 @@
 !/qwen_harness.py
 !/LICENSE
 !/requirements.txt
+!/blood/
+/blood/*
+!/blood/main.blood
+!/blood/package.blood
+!/blood/search.py
+!/blood/README.md
