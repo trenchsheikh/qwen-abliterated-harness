@@ -1,0 +1,8 @@
+# Allow only reviewed project files. Excludes .env, credentials, local
+# settings, logs, reports, databases, virtual environments and weights.
+*
+!/.gitignore
+!/README.md
+!/qwen_harness.py
+!/LICENSE
+!/requirements.txt
