@@ -1,5 +1,7 @@
 # Qwen Local Harness
 
+The [experimental native Blood CLI](blood/README.md) supports research and release lookups. The Python console below remains available and includes the `/blood` draft command.
+
 A Windows PowerShell research console for an existing local Ollama model. No paid API keys, Docker or hosted inference required.
 
 ## Run
@@ -30,4 +32,4 @@ In the Python console, try `/blood Write a public function twice taking x: u64 a
 
 Only this mode fetches the [official Blood language reference](https://github.com/anomalyco/blood/blob/HEAD/skills/blood/references/language.md) over Windows HTTPS. The question stays local. The harness selects a syntax example and two sections by keyword overlap for Qwen. Bracketed references identify the supplied context. They do not establish correctness. If retrieval fails, generation stops.
 
-The harness displays text only. It does not compile or execute generated programs. Use `--blood-demo` for a fixed local demonstration with a synthetic report.
+By default the harness displays drafts only. Set `QWEN_BLOOD_COMPILER` to the absolute path of a trusted `blood.exe` to enable an optional 20-second `blood check --frozen` in a fresh temporary package. Only a single small public u64 arithmetic function with a one-letter argument is eligible. Other drafts remain unchecked. No generated program is executed. Use `--blood-demo` for a fixed local demonstration with a synthetic report.
