@@ -1,0 +1,25 @@
+# Qwen Local Harness
+
+A Windows PowerShell research console for an existing local Ollama model. No paid API keys, Docker or hosted inference required.
+
+## Run
+
+Install Ollama and uv for Windows. Start Ollama, then use `ollama list` to check for `huihui_ai/qwen3-abliterated:4b`. If missing, download it once with `ollama pull huihui_ai/qwen3-abliterated:4b`. The model is separate and subject to its own terms.
+
+From this directory in PowerShell:
+
+```powershell
+uv run --no-project --python 3.12 --with ddgs python -u .\qwen_harness.py
+```
+
+uv provides Python 3.12 and ddgs. Windows PowerShell handles authenticated TLS connections to the public GitHub API without a GitHub token. Ollama must listen at 127.0.0.1:11434.
+
+Ask a public question, for example "Compare solar and wind power storage needs." For latest GitHub releases, include owner/repo and the word release. Use /demo for a public Ollama release example or /exit to quit. The --demo startup option runs the same example before interactive mode.
+
+## Limits and privacy
+
+Qwen plans up to two searches. Invalid plans fall back to the question. A coverage check can add one follow-up. Up to two public GitHub release lookups and five ranked sources feed a 4096-token local model context. Search snippets can be incomplete or stale. The program never runs model commands or opens result links.
+
+Search providers receive queries, potentially including your original question. GitHub receives repository names. Use public information only. The harness saves only synthetic demo reports beside the script. Interactive questions are not written to reports.
+
+Check claims at the printed URLs. The citation check covers source identifiers, not factual accuracy. Qwen may omit changes or mistake a short excerpt for a complete list. API rate limits or search failures can reduce coverage.
